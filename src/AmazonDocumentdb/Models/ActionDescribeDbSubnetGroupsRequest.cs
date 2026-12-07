@@ -1,0 +1,79 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using AmazonDocumentdb.Core.Extensions;
+using AmazonDocumentdb.Core.Models;
+
+namespace AmazonDocumentdb.Models;
+
+public record ActionDescribeDbSubnetGroupsRequest
+{
+    [JsonPropertyName("Action")]
+    public string Action { get; } = "DescribeDBSubnetGroups";
+
+    [JsonPropertyName("Version")]
+    public string Version { get; } = "2014-10-31";
+
+    /// <summary>
+    /// The name of the subnet group to return details for.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DBSubnetGroupName")]
+    public string? DbSubnetGroupName { get; init; }
+
+    /// <summary>
+    /// This parameter is not currently supported.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Filters")]
+    public IReadOnlyList<Filter>? Filters { get; init; }
+
+    /// <summary>
+    /// The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, a pagination token (marker) is included in the response so that the remaining results can be retrieved. Default: 100 Constraints: Minimum 20, maximum 100.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("MaxRecords")]
+    public int? MaxRecords { get; init; }
+
+    /// <summary>
+    /// An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Marker")]
+    public string? Marker { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActionDescribeDbSubnetGroupsRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Action.ValueEquals(other.Action)
+            && Version.ValueEquals(other.Version)
+            && DbSubnetGroupName.ValueEquals(other.DbSubnetGroupName)
+            && Filters.ValueEquals(other.Filters)
+            && MaxRecords.ValueEquals(other.MaxRecords)
+            && Marker.ValueEquals(other.Marker)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Action);
+        hash.AddValue(Version);
+        hash.AddValue(DbSubnetGroupName);
+        hash.AddValue(Filters);
+        hash.AddValue(MaxRecords);
+        hash.AddValue(Marker);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
+}

@@ -1,0 +1,14 @@
+using System.Text.Json.Serialization;
+using AmazonDocumentdb.Core.Models;
+
+namespace AmazonDocumentdb.Models;
+
+public record DeleteDbClusterResult
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DBCluster")]
+    public DbCluster? DbCluster { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}
