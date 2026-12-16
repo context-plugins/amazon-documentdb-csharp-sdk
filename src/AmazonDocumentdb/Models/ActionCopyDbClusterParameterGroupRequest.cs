@@ -8,11 +8,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionCopyDbClusterParameterGroupRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "CopyDBClusterParameterGroup";
+    public string Action { get; private init; } = "CopyDBClusterParameterGroup";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The identifier or Amazon Resource Name (ARN) for the source cluster parameter group. Constraints: Must specify a valid cluster parameter group. If the source cluster parameter group is in the same Amazon Web Services Region as the copy, specify a valid parameter group identifier; for example, my-db-cluster-param-group, or a valid ARN. If the source parameter group is in a different Amazon Web Services Region than the copy, specify a valid cluster parameter group ARN; for example, arn:aws:rds:us-east-1:123456789012:sample-cluster:sample-parameter-group.

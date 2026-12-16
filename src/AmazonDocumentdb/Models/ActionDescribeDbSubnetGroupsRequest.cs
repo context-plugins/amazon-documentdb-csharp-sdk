@@ -8,11 +8,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionDescribeDbSubnetGroupsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeDBSubnetGroups";
+    public string Action { get; private init; } = "DescribeDBSubnetGroups";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The name of the subnet group to return details for.

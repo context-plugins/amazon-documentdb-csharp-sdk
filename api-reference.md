@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -55,6 +55,33 @@ catch (ApiException<CreateDbClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonDocumentdbApi.CreateDbClusterAsResult(new CreateDbClusterRequest
+{
+    Body = new ActionCreateDbClusterRequest
+    {
+        DbClusterIdentifier = "some example string",
+        Engine = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -73,6 +100,8 @@ catch (ApiException<CreateDbClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[CreateDbClusterError](src/AmazonDocumentdb/Errors/CreateDbClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDbClusterError&gt;&gt; CreateDbClusterAsResult(CreateDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -129,6 +158,35 @@ catch (ApiException<CreateDbInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonDocumentdbApi.CreateDbInstanceAsResult(new CreateDbInstanceRequest
+{
+    Body = new ActionCreateDbInstanceRequest
+    {
+        DbInstanceIdentifier = "some example string",
+        DbInstanceClass = "some example string",
+        Engine = "some example string",
+        DbClusterIdentifier = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -147,6 +205,8 @@ catch (ApiException<CreateDbInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[CreateDbInstanceError](src/AmazonDocumentdb/Errors/CreateDbInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDbInstanceError&gt;&gt; CreateDbInstanceAsResult(CreateDbInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -197,6 +257,29 @@ catch (ApiException<DeleteDbClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonDocumentdbApi.DeleteDbClusterAsResult(new DeleteDbClusterRequest
+{
+    Body = new ActionDeleteDbClusterRequest { DbClusterIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -215,6 +298,8 @@ catch (ApiException<DeleteDbClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DeleteDbClusterError](src/AmazonDocumentdb/Errors/DeleteDbClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDbClusterError&gt;&gt; DeleteDbClusterAsResult(DeleteDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -265,6 +350,29 @@ catch (ApiException<DescribeDbClustersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonDocumentdbApi.DescribeDbClustersAsResult(new DescribeDbClustersRequest
+{
+    Body = new ActionDescribeDbClustersRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -283,6 +391,8 @@ catch (ApiException<DescribeDbClustersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DescribeDbClustersError](src/AmazonDocumentdb/Errors/DescribeDbClustersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbClustersError&gt;&gt; DescribeDbClustersAsResult(DescribeDbClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -333,6 +443,29 @@ catch (ApiException<DescribeDbInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonDocumentdbApi.DescribeDbInstancesAsResult(new DescribeDbInstancesRequest
+{
+    Body = new ActionDescribeDbInstancesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -351,6 +484,8 @@ catch (ApiException<DescribeDbInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DescribeDbInstancesError](src/AmazonDocumentdb/Errors/DescribeDbInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbInstancesError&gt;&gt; DescribeDbInstancesAsResult(DescribeDbInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -403,6 +538,30 @@ catch (ApiException<CreateClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClusterApi.CreateClusterAsResult(new CreateClusterRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -421,6 +580,8 @@ catch (ApiException<CreateClusterError> ex)
 **OnSuccess**: <code>[CreateClusterOutput](src/AmazonDocumentdb/Models/CreateClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[CreateClusterError](src/AmazonDocumentdb/Errors/CreateClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateClusterOutput, CreateClusterError&gt;&gt; CreateClusterAsResult(CreateClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -472,6 +633,33 @@ catch (ApiException<DeleteClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClusterApi.DeleteClusterAsResult(new DeleteClusterRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -490,6 +678,8 @@ catch (ApiException<DeleteClusterError> ex)
 **OnSuccess**: <code>[DeleteClusterOutput](src/AmazonDocumentdb/Models/DeleteClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DeleteClusterError](src/AmazonDocumentdb/Errors/DeleteClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteClusterOutput, DeleteClusterError&gt;&gt; DeleteClusterAsResult(DeleteClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -538,6 +728,30 @@ catch (ApiException<GetClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClusterApi.GetClusterAsResult(new GetClusterRequest { ClusterArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -556,6 +770,8 @@ catch (ApiException<GetClusterError> ex)
 **OnSuccess**: <code>[GetClusterOutput](src/AmazonDocumentdb/Models/GetClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[GetClusterError](src/AmazonDocumentdb/Errors/GetClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetClusterOutput, GetClusterError&gt;&gt; GetClusterAsResult(GetClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -604,6 +820,30 @@ catch (ApiException<ListClustersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClusterApi.ListClustersAsResult(new ListClustersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListClustersOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -622,6 +862,8 @@ catch (ApiException<ListClustersError> ex)
 **OnSuccess**: <code>[ListClustersOutput](src/AmazonDocumentdb/Models/ListClustersOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ListClustersError](src/AmazonDocumentdb/Errors/ListClustersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListClustersOutput, ListClustersError&gt;&gt; ListClustersAsResult(ListClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -673,6 +915,33 @@ catch (ApiException<UpdateClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClusterApi.UpdateClusterAsResult(new UpdateClusterRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -691,6 +960,8 @@ catch (ApiException<UpdateClusterError> ex)
 **OnSuccess**: <code>[UpdateClusterOutput](src/AmazonDocumentdb/Models/UpdateClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[UpdateClusterError](src/AmazonDocumentdb/Errors/UpdateClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateClusterOutput, UpdateClusterError&gt;&gt; UpdateClusterAsResult(UpdateClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -743,6 +1014,30 @@ catch (ApiException<CreateClusterSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClusterSnapshotApi.CreateClusterSnapshotAsResult(new CreateClusterSnapshotRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateClusterSnapshotOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -761,6 +1056,8 @@ catch (ApiException<CreateClusterSnapshotError> ex)
 **OnSuccess**: <code>[CreateClusterSnapshotOutput](src/AmazonDocumentdb/Models/CreateClusterSnapshotOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[CreateClusterSnapshotError](src/AmazonDocumentdb/Errors/CreateClusterSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateClusterSnapshotOutput, CreateClusterSnapshotError&gt;&gt; CreateClusterSnapshotAsResult(CreateClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -812,6 +1109,33 @@ catch (ApiException<DeleteClusterSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClusterSnapshotApi.DeleteClusterSnapshotAsResult(new DeleteClusterSnapshotRequest
+{
+    SnapshotArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteClusterSnapshotOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -830,6 +1154,8 @@ catch (ApiException<DeleteClusterSnapshotError> ex)
 **OnSuccess**: <code>[DeleteClusterSnapshotOutput](src/AmazonDocumentdb/Models/DeleteClusterSnapshotOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DeleteClusterSnapshotError](src/AmazonDocumentdb/Errors/DeleteClusterSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteClusterSnapshotOutput, DeleteClusterSnapshotError&gt;&gt; DeleteClusterSnapshotAsResult(DeleteClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -881,6 +1207,33 @@ catch (ApiException<GetClusterSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClusterSnapshotApi.GetClusterSnapshotAsResult(new GetClusterSnapshotRequest
+{
+    SnapshotArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetClusterSnapshotOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -899,6 +1252,8 @@ catch (ApiException<GetClusterSnapshotError> ex)
 **OnSuccess**: <code>[GetClusterSnapshotOutput](src/AmazonDocumentdb/Models/GetClusterSnapshotOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[GetClusterSnapshotError](src/AmazonDocumentdb/Errors/GetClusterSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetClusterSnapshotOutput, GetClusterSnapshotError&gt;&gt; GetClusterSnapshotAsResult(GetClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -947,6 +1302,30 @@ catch (ApiException<ListClusterSnapshotsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClusterSnapshotApi.ListClusterSnapshotsAsResult(new ListClusterSnapshotsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListClusterSnapshotsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -965,6 +1344,8 @@ catch (ApiException<ListClusterSnapshotsError> ex)
 **OnSuccess**: <code>[ListClusterSnapshotsOutput](src/AmazonDocumentdb/Models/ListClusterSnapshotsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ListClusterSnapshotsError](src/AmazonDocumentdb/Errors/ListClusterSnapshotsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListClusterSnapshotsOutput, ListClusterSnapshotsError&gt;&gt; ListClusterSnapshotsAsResult(ListClusterSnapshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1023,6 +1404,33 @@ catch (ApiException<CreateDbCluster2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterApi.CreateDbCluster2AsResult(new CreateDbCluster2Request
+{
+    Body = new ActionCreateDbClusterRequest
+    {
+        DbClusterIdentifier = "some example string",
+        Engine = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1041,6 +1449,8 @@ catch (ApiException<CreateDbCluster2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[CreateDbCluster2Error](src/AmazonDocumentdb/Errors/CreateDbCluster2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDbCluster2Error&gt;&gt; CreateDbCluster2AsResult(CreateDbCluster2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1091,6 +1501,29 @@ catch (ApiException<DeleteDbCluster2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterApi.DeleteDbCluster2AsResult(new DeleteDbCluster2Request
+{
+    Body = new ActionDeleteDbClusterRequest { DbClusterIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1109,6 +1542,8 @@ catch (ApiException<DeleteDbCluster2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DeleteDbCluster2Error](src/AmazonDocumentdb/Errors/DeleteDbCluster2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDbCluster2Error&gt;&gt; DeleteDbCluster2AsResult(DeleteDbCluster2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1159,6 +1594,29 @@ catch (ApiException<DescribeDbClusters2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterApi.DescribeDbClusters2AsResult(new DescribeDbClusters2Request
+{
+    Body = new ActionDescribeDbClustersRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1177,6 +1635,8 @@ catch (ApiException<DescribeDbClusters2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DescribeDbClusters2Error](src/AmazonDocumentdb/Errors/DescribeDbClusters2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbClusters2Error&gt;&gt; DescribeDbClusters2AsResult(DescribeDbClusters2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1227,6 +1687,29 @@ catch (ApiException<ModifyDbClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterApi.ModifyDbClusterAsResult(new ModifyDbClusterRequest
+{
+    Body = new ActionModifyDbClusterRequest { DbClusterIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1245,6 +1728,8 @@ catch (ApiException<ModifyDbClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ModifyDbClusterError](src/AmazonDocumentdb/Errors/ModifyDbClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyDbClusterError&gt;&gt; ModifyDbClusterAsResult(ModifyDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1300,6 +1785,34 @@ catch (ApiException<RestoreDbClusterFromSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterApi.RestoreDbClusterFromSnapshotAsResult(new RestoreDbClusterFromSnapshotRequest
+{
+    Body = new ActionRestoreDbClusterFromSnapshotRequest
+    {
+        DbClusterIdentifier = "some example string",
+        SnapshotIdentifier = "some example string",
+        Engine = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1318,6 +1831,8 @@ catch (ApiException<RestoreDbClusterFromSnapshotError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[RestoreDbClusterFromSnapshotError](src/AmazonDocumentdb/Errors/RestoreDbClusterFromSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RestoreDbClusterFromSnapshotError&gt;&gt; RestoreDbClusterFromSnapshotAsResult(RestoreDbClusterFromSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1372,6 +1887,33 @@ catch (ApiException<RestoreDbClusterToPointInTimeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterApi.RestoreDbClusterToPointInTimeAsResult(new RestoreDbClusterToPointInTimeRequest
+{
+    Body = new ActionRestoreDbClusterToPointInTimeRequest
+    {
+        DbClusterIdentifier = "some example string",
+        SourceDbClusterIdentifier = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1390,6 +1932,8 @@ catch (ApiException<RestoreDbClusterToPointInTimeError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[RestoreDbClusterToPointInTimeError](src/AmazonDocumentdb/Errors/RestoreDbClusterToPointInTimeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RestoreDbClusterToPointInTimeError&gt;&gt; RestoreDbClusterToPointInTimeAsResult(RestoreDbClusterToPointInTimeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1440,6 +1984,29 @@ catch (ApiException<StartDbClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterApi.StartDbClusterAsResult(new StartDbClusterRequest
+{
+    Body = new ActionStartDbClusterRequest { DbClusterIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1458,6 +2025,8 @@ catch (ApiException<StartDbClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[StartDbClusterError](src/AmazonDocumentdb/Errors/StartDbClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartDbClusterError&gt;&gt; StartDbClusterAsResult(StartDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1508,6 +2077,29 @@ catch (ApiException<StopDbClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterApi.StopDbClusterAsResult(new StopDbClusterRequest
+{
+    Body = new ActionStopDbClusterRequest { DbClusterIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1526,6 +2118,8 @@ catch (ApiException<StopDbClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[StopDbClusterError](src/AmazonDocumentdb/Errors/StopDbClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopDbClusterError&gt;&gt; StopDbClusterAsResult(StopDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1585,6 +2179,35 @@ catch (ApiException<CreateDbClusterParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterParameterGroupApi.CreateDbClusterParameterGroupAsResult(
+    new CreateDbClusterParameterGroupRequest
+    {
+        Body = new ActionCreateDbClusterParameterGroupRequest
+        {
+            DbClusterParameterGroupName = "some example string",
+            DbParameterGroupFamily = "some example string",
+            Description = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1603,6 +2226,8 @@ catch (ApiException<CreateDbClusterParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[CreateDbClusterParameterGroupError](src/AmazonDocumentdb/Errors/CreateDbClusterParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDbClusterParameterGroupError&gt;&gt; CreateDbClusterParameterGroupAsResult(CreateDbClusterParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1653,6 +2278,30 @@ catch (ApiException<DeleteDbClusterParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterParameterGroupApi.DeleteDbClusterParameterGroupAsResult(
+    new DeleteDbClusterParameterGroupRequest
+    {
+        Body = new ActionDeleteDbClusterParameterGroupRequest { DbClusterParameterGroupName = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1671,6 +2320,8 @@ catch (ApiException<DeleteDbClusterParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DeleteDbClusterParameterGroupError](src/AmazonDocumentdb/Errors/DeleteDbClusterParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDbClusterParameterGroupError&gt;&gt; DeleteDbClusterParameterGroupAsResult(DeleteDbClusterParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1721,6 +2372,27 @@ catch (ApiException<DescribeDbClusterParameterGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterParameterGroupApi.DescribeDbClusterParameterGroupsAsResult(
+    new DescribeDbClusterParameterGroupsRequest { Body = new ActionDescribeDbClusterParameterGroupsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1739,6 +2411,8 @@ catch (ApiException<DescribeDbClusterParameterGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DescribeDbClusterParameterGroupsError](src/AmazonDocumentdb/Errors/DescribeDbClusterParameterGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbClusterParameterGroupsError&gt;&gt; DescribeDbClusterParameterGroupsAsResult(DescribeDbClusterParameterGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1793,6 +2467,34 @@ catch (ApiException<ModifyDbClusterParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterParameterGroupApi.ModifyDbClusterParameterGroupAsResult(
+    new ModifyDbClusterParameterGroupRequest
+    {
+        Body = new ActionModifyDbClusterParameterGroupRequest
+        {
+            DbClusterParameterGroupName = "some example string",
+            Parameters = [new Parameter()],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1811,6 +2513,8 @@ catch (ApiException<ModifyDbClusterParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ModifyDbClusterParameterGroupError](src/AmazonDocumentdb/Errors/ModifyDbClusterParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyDbClusterParameterGroupError&gt;&gt; ModifyDbClusterParameterGroupAsResult(ModifyDbClusterParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1861,6 +2565,30 @@ catch (ApiException<ResetDbClusterParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterParameterGroupApi.ResetDbClusterParameterGroupAsResult(
+    new ResetDbClusterParameterGroupRequest
+    {
+        Body = new ActionResetDbClusterParameterGroupRequest { DbClusterParameterGroupName = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1879,6 +2607,8 @@ catch (ApiException<ResetDbClusterParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ResetDbClusterParameterGroupError](src/AmazonDocumentdb/Errors/ResetDbClusterParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ResetDbClusterParameterGroupError&gt;&gt; ResetDbClusterParameterGroupAsResult(ResetDbClusterParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1937,6 +2667,33 @@ catch (ApiException<CreateDbClusterSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterSnapshotApi.CreateDbClusterSnapshotAsResult(new CreateDbClusterSnapshotRequest
+{
+    Body = new ActionCreateDbClusterSnapshotRequest
+    {
+        DbClusterSnapshotIdentifier = "some example string",
+        DbClusterIdentifier = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1955,6 +2712,8 @@ catch (ApiException<CreateDbClusterSnapshotError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[CreateDbClusterSnapshotError](src/AmazonDocumentdb/Errors/CreateDbClusterSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDbClusterSnapshotError&gt;&gt; CreateDbClusterSnapshotAsResult(CreateDbClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2005,6 +2764,29 @@ catch (ApiException<DeleteDbClusterSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterSnapshotApi.DeleteDbClusterSnapshotAsResult(new DeleteDbClusterSnapshotRequest
+{
+    Body = new ActionDeleteDbClusterSnapshotRequest { DbClusterSnapshotIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2023,6 +2805,8 @@ catch (ApiException<DeleteDbClusterSnapshotError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DeleteDbClusterSnapshotError](src/AmazonDocumentdb/Errors/DeleteDbClusterSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDbClusterSnapshotError&gt;&gt; DeleteDbClusterSnapshotAsResult(DeleteDbClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2073,6 +2857,29 @@ catch (ApiException<DescribeDbClusterSnapshotsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterSnapshotApi.DescribeDbClusterSnapshotsAsResult(new DescribeDbClusterSnapshotsRequest
+{
+    Body = new ActionDescribeDbClusterSnapshotsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2091,6 +2898,8 @@ catch (ApiException<DescribeDbClusterSnapshotsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DescribeDbClusterSnapshotsError](src/AmazonDocumentdb/Errors/DescribeDbClusterSnapshotsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbClusterSnapshotsError&gt;&gt; DescribeDbClusterSnapshotsAsResult(DescribeDbClusterSnapshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2150,6 +2959,34 @@ catch (ApiException<CreateDbSubnetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbSubnetGroupApi.CreateDbSubnetGroupAsResult(new CreateDbSubnetGroupRequest
+{
+    Body = new ActionCreateDbSubnetGroupRequest
+    {
+        DbSubnetGroupName = "some example string",
+        DbSubnetGroupDescription = "some example string",
+        SubnetIds = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2168,6 +3005,8 @@ catch (ApiException<CreateDbSubnetGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[CreateDbSubnetGroupError](src/AmazonDocumentdb/Errors/CreateDbSubnetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDbSubnetGroupError&gt;&gt; CreateDbSubnetGroupAsResult(CreateDbSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2218,6 +3057,29 @@ catch (ApiException<DeleteDbSubnetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbSubnetGroupApi.DeleteDbSubnetGroupAsResult(new DeleteDbSubnetGroupRequest
+{
+    Body = new ActionDeleteDbSubnetGroupRequest { DbSubnetGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2236,6 +3098,8 @@ catch (ApiException<DeleteDbSubnetGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DeleteDbSubnetGroupError](src/AmazonDocumentdb/Errors/DeleteDbSubnetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDbSubnetGroupError&gt;&gt; DeleteDbSubnetGroupAsResult(DeleteDbSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2286,6 +3150,29 @@ catch (ApiException<DescribeDbSubnetGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbSubnetGroupApi.DescribeDbSubnetGroupsAsResult(new DescribeDbSubnetGroupsRequest
+{
+    Body = new ActionDescribeDbSubnetGroupsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2304,6 +3191,8 @@ catch (ApiException<DescribeDbSubnetGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DescribeDbSubnetGroupsError](src/AmazonDocumentdb/Errors/DescribeDbSubnetGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbSubnetGroupsError&gt;&gt; DescribeDbSubnetGroupsAsResult(DescribeDbSubnetGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2358,6 +3247,33 @@ catch (ApiException<ModifyDbSubnetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbSubnetGroupApi.ModifyDbSubnetGroupAsResult(new ModifyDbSubnetGroupRequest
+{
+    Body = new ActionModifyDbSubnetGroupRequest
+    {
+        DbSubnetGroupName = "some example string",
+        SubnetIds = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2376,6 +3292,8 @@ catch (ApiException<ModifyDbSubnetGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ModifyDbSubnetGroupError](src/AmazonDocumentdb/Errors/ModifyDbSubnetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyDbSubnetGroupError&gt;&gt; ModifyDbSubnetGroupAsResult(ModifyDbSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2434,6 +3352,33 @@ catch (ApiException<CreateEventSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventSubscriptionApi.CreateEventSubscriptionAsResult(new CreateEventSubscriptionRequest
+{
+    Body = new ActionCreateEventSubscriptionRequest
+    {
+        SubscriptionName = "some example string",
+        SnsTopicArn = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2452,6 +3397,8 @@ catch (ApiException<CreateEventSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[CreateEventSubscriptionError](src/AmazonDocumentdb/Errors/CreateEventSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateEventSubscriptionError&gt;&gt; CreateEventSubscriptionAsResult(CreateEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2502,6 +3449,29 @@ catch (ApiException<DeleteEventSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventSubscriptionApi.DeleteEventSubscriptionAsResult(new DeleteEventSubscriptionRequest
+{
+    Body = new ActionDeleteEventSubscriptionRequest { SubscriptionName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2520,6 +3490,8 @@ catch (ApiException<DeleteEventSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DeleteEventSubscriptionError](src/AmazonDocumentdb/Errors/DeleteEventSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteEventSubscriptionError&gt;&gt; DeleteEventSubscriptionAsResult(DeleteEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2570,6 +3542,29 @@ catch (ApiException<DescribeEventSubscriptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventSubscriptionApi.DescribeEventSubscriptionsAsResult(new DescribeEventSubscriptionsRequest
+{
+    Body = new ActionDescribeEventSubscriptionsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2588,6 +3583,8 @@ catch (ApiException<DescribeEventSubscriptionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DescribeEventSubscriptionsError](src/AmazonDocumentdb/Errors/DescribeEventSubscriptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeEventSubscriptionsError&gt;&gt; DescribeEventSubscriptionsAsResult(DescribeEventSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2638,6 +3635,29 @@ catch (ApiException<ModifyEventSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventSubscriptionApi.ModifyEventSubscriptionAsResult(new ModifyEventSubscriptionRequest
+{
+    Body = new ActionModifyEventSubscriptionRequest { SubscriptionName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2656,6 +3676,8 @@ catch (ApiException<ModifyEventSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ModifyEventSubscriptionError](src/AmazonDocumentdb/Errors/ModifyEventSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyEventSubscriptionError&gt;&gt; ModifyEventSubscriptionAsResult(ModifyEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2710,6 +3732,29 @@ catch (ApiException<CreateGlobalClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalClusterApi.CreateGlobalClusterAsResult(new CreateGlobalClusterRequest
+{
+    Body = new ActionCreateGlobalClusterRequest { GlobalClusterIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2728,6 +3773,8 @@ catch (ApiException<CreateGlobalClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[CreateGlobalClusterError](src/AmazonDocumentdb/Errors/CreateGlobalClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateGlobalClusterError&gt;&gt; CreateGlobalClusterAsResult(CreateGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2778,6 +3825,29 @@ catch (ApiException<DeleteGlobalClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalClusterApi.DeleteGlobalClusterAsResult(new DeleteGlobalClusterRequest
+{
+    Body = new ActionDeleteGlobalClusterRequest { GlobalClusterIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2796,6 +3866,8 @@ catch (ApiException<DeleteGlobalClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DeleteGlobalClusterError](src/AmazonDocumentdb/Errors/DeleteGlobalClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteGlobalClusterError&gt;&gt; DeleteGlobalClusterAsResult(DeleteGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2846,6 +3918,29 @@ catch (ApiException<DescribeGlobalClustersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalClusterApi.DescribeGlobalClustersAsResult(new DescribeGlobalClustersRequest
+{
+    Body = new ActionDescribeGlobalClustersRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2864,6 +3959,8 @@ catch (ApiException<DescribeGlobalClustersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DescribeGlobalClustersError](src/AmazonDocumentdb/Errors/DescribeGlobalClustersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeGlobalClustersError&gt;&gt; DescribeGlobalClustersAsResult(DescribeGlobalClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2914,6 +4011,29 @@ catch (ApiException<ModifyGlobalClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalClusterApi.ModifyGlobalClusterAsResult(new ModifyGlobalClusterRequest
+{
+    Body = new ActionModifyGlobalClusterRequest { GlobalClusterIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2932,6 +4052,8 @@ catch (ApiException<ModifyGlobalClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ModifyGlobalClusterError](src/AmazonDocumentdb/Errors/ModifyGlobalClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyGlobalClusterError&gt;&gt; ModifyGlobalClusterAsResult(ModifyGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2990,6 +4112,34 @@ catch (ApiException<AddSourceIdentifierToSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AddSourceIdentifierToSubscriptionAsResult(
+    new AddSourceIdentifierToSubscriptionRequest
+    {
+        Body = new ActionAddSourceIdentifierToSubscriptionRequest
+        {
+            SubscriptionName = "some example string",
+            SourceIdentifier = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3008,6 +4158,8 @@ catch (ApiException<AddSourceIdentifierToSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[AddSourceIdentifierToSubscriptionError](src/AmazonDocumentdb/Errors/AddSourceIdentifierToSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddSourceIdentifierToSubscriptionError&gt;&gt; AddSourceIdentifierToSubscriptionAsResult(AddSourceIdentifierToSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3063,6 +4215,34 @@ catch (ApiException<ApplyPendingMaintenanceActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ApplyPendingMaintenanceActionAsResult(new ApplyPendingMaintenanceActionRequest
+{
+    Body = new ActionApplyPendingMaintenanceActionRequest
+    {
+        ResourceIdentifier = "some example string",
+        ApplyAction = "some example string",
+        OptInType = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3081,6 +4261,8 @@ catch (ApiException<ApplyPendingMaintenanceActionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ApplyPendingMaintenanceActionError](src/AmazonDocumentdb/Errors/ApplyPendingMaintenanceActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ApplyPendingMaintenanceActionError&gt;&gt; ApplyPendingMaintenanceActionAsResult(ApplyPendingMaintenanceActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3129,6 +4311,31 @@ catch (ApiException<ApplyPendingMaintenanceAction1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ApplyPendingMaintenanceAction1AsResult(
+    new ApplyPendingMaintenanceAction1Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApplyPendingMaintenanceActionOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3147,6 +4354,8 @@ catch (ApiException<ApplyPendingMaintenanceAction1Error> ex)
 **OnSuccess**: <code>[ApplyPendingMaintenanceActionOutput](src/AmazonDocumentdb/Models/ApplyPendingMaintenanceActionOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ApplyPendingMaintenanceAction1Error](src/AmazonDocumentdb/Errors/ApplyPendingMaintenanceAction1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApplyPendingMaintenanceActionOutput, ApplyPendingMaintenanceAction1Error&gt;&gt; ApplyPendingMaintenanceAction1AsResult(ApplyPendingMaintenanceAction1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3199,6 +4408,34 @@ catch (ApiException<CopyClusterSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CopyClusterSnapshotAsResult(new CopyClusterSnapshotRequest
+{
+    SnapshotArn = "some example string",
+    Body = new ClusterSnapshotCopyRequest { TargetSnapshotName = "sampleSnapshotName" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CopyClusterSnapshotOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3217,6 +4454,8 @@ catch (ApiException<CopyClusterSnapshotError> ex)
 **OnSuccess**: <code>[CopyClusterSnapshotOutput](src/AmazonDocumentdb/Models/CopyClusterSnapshotOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[CopyClusterSnapshotError](src/AmazonDocumentdb/Errors/CopyClusterSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CopyClusterSnapshotOutput, CopyClusterSnapshotError&gt;&gt; CopyClusterSnapshotAsResult(CopyClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3272,6 +4511,34 @@ catch (ApiException<CopyDbClusterParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CopyDbClusterParameterGroupAsResult(new CopyDbClusterParameterGroupRequest
+{
+    Body = new ActionCopyDbClusterParameterGroupRequest
+    {
+        SourceDbClusterParameterGroupIdentifier = "some example string",
+        TargetDbClusterParameterGroupIdentifier = "some example string",
+        TargetDbClusterParameterGroupDescription = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3290,6 +4557,8 @@ catch (ApiException<CopyDbClusterParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[CopyDbClusterParameterGroupError](src/AmazonDocumentdb/Errors/CopyDbClusterParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CopyDbClusterParameterGroupError&gt;&gt; CopyDbClusterParameterGroupAsResult(CopyDbClusterParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3344,6 +4613,33 @@ catch (ApiException<CopyDbClusterSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CopyDbClusterSnapshotAsResult(new CopyDbClusterSnapshotRequest
+{
+    Body = new ActionCopyDbClusterSnapshotRequest
+    {
+        SourceDbClusterSnapshotIdentifier = "some example string",
+        TargetDbClusterSnapshotIdentifier = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3362,6 +4658,8 @@ catch (ApiException<CopyDbClusterSnapshotError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[CopyDbClusterSnapshotError](src/AmazonDocumentdb/Errors/CopyDbClusterSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CopyDbClusterSnapshotError&gt;&gt; CopyDbClusterSnapshotAsResult(CopyDbClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3412,6 +4710,29 @@ catch (ApiException<DeleteDbInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteDbInstanceAsResult(new DeleteDbInstanceRequest
+{
+    Body = new ActionDeleteDbInstanceRequest { DbInstanceIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3430,6 +4751,8 @@ catch (ApiException<DeleteDbInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DeleteDbInstanceError](src/AmazonDocumentdb/Errors/DeleteDbInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDbInstanceError&gt;&gt; DeleteDbInstanceAsResult(DeleteDbInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3480,6 +4803,29 @@ catch (ApiException<DescribeCertificatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeCertificatesAsResult(new DescribeCertificatesRequest
+{
+    Body = new ActionDescribeCertificatesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3498,6 +4844,8 @@ catch (ApiException<DescribeCertificatesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DescribeCertificatesError](src/AmazonDocumentdb/Errors/DescribeCertificatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeCertificatesError&gt;&gt; DescribeCertificatesAsResult(DescribeCertificatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3548,6 +4896,29 @@ catch (ApiException<DescribeDbClusterParametersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeDbClusterParametersAsResult(new DescribeDbClusterParametersRequest
+{
+    Body = new ActionDescribeDbClusterParametersRequest { DbClusterParameterGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3566,6 +4937,8 @@ catch (ApiException<DescribeDbClusterParametersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DescribeDbClusterParametersError](src/AmazonDocumentdb/Errors/DescribeDbClusterParametersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbClusterParametersError&gt;&gt; DescribeDbClusterParametersAsResult(DescribeDbClusterParametersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3619,6 +4992,33 @@ catch (ApiException<DescribeDbClusterSnapshotAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeDbClusterSnapshotAttributesAsResult(
+    new DescribeDbClusterSnapshotAttributesRequest
+    {
+        Body = new ActionDescribeDbClusterSnapshotAttributesRequest
+        {
+            DbClusterSnapshotIdentifier = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3637,6 +5037,8 @@ catch (ApiException<DescribeDbClusterSnapshotAttributesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DescribeDbClusterSnapshotAttributesError](src/AmazonDocumentdb/Errors/DescribeDbClusterSnapshotAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbClusterSnapshotAttributesError&gt;&gt; DescribeDbClusterSnapshotAttributesAsResult(DescribeDbClusterSnapshotAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3684,6 +5086,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeDbEngineVersionsAsResult(new DescribeDbEngineVersionsRequest
+{
+    Body = new ActionDescribeDbEngineVersionsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3702,6 +5124,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDocumentdb/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeDbEngineVersionsAsResult(DescribeDbEngineVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3752,6 +5176,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeEngineDefaultClusterParametersAsResult(
+    new DescribeEngineDefaultClusterParametersRequest
+    {
+        Body = new ActionDescribeEngineDefaultClusterParametersRequest
+        {
+            DbParameterGroupFamily = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3770,6 +5218,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDocumentdb/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeEngineDefaultClusterParametersAsResult(DescribeEngineDefaultClusterParametersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3817,6 +5267,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeEventCategoriesAsResult(new DescribeEventCategoriesRequest
+{
+    Body = new ActionDescribeEventCategoriesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3835,6 +5305,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDocumentdb/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeEventCategoriesAsResult(DescribeEventCategoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3879,6 +5351,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeEventsAsResult(new DescribeEventsRequest
+{
+    Body = new ActionDescribeEventsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3897,6 +5389,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDocumentdb/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeEventsAsResult(DescribeEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3944,6 +5438,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeOrderableDbInstanceOptionsAsResult(
+    new DescribeOrderableDbInstanceOptionsRequest
+    {
+        Body = new ActionDescribeOrderableDbInstanceOptionsRequest { Engine = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3962,6 +5477,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDocumentdb/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeOrderableDbInstanceOptionsAsResult(DescribeOrderableDbInstanceOptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4012,6 +5529,27 @@ catch (ApiException<DescribePendingMaintenanceActionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribePendingMaintenanceActionsAsResult(
+    new DescribePendingMaintenanceActionsRequest { Body = new ActionDescribePendingMaintenanceActionsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4030,6 +5568,8 @@ catch (ApiException<DescribePendingMaintenanceActionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[DescribePendingMaintenanceActionsError](src/AmazonDocumentdb/Errors/DescribePendingMaintenanceActionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribePendingMaintenanceActionsError&gt;&gt; DescribePendingMaintenanceActionsAsResult(DescribePendingMaintenanceActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4077,6 +5617,24 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeServerlessV2PlatformVersionsAsResult(
+    new DescribeServerlessV2PlatformVersionsRequest { Body = new ActionDescribeServerlessV2PlatformVersionsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4095,6 +5653,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDocumentdb/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeServerlessV2PlatformVersionsAsResult(DescribeServerlessV2PlatformVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4145,6 +5705,29 @@ catch (ApiException<FailoverDbClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.FailoverDbClusterAsResult(new FailoverDbClusterRequest
+{
+    Body = new ActionFailoverDbClusterRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4163,6 +5746,8 @@ catch (ApiException<FailoverDbClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[FailoverDbClusterError](src/AmazonDocumentdb/Errors/FailoverDbClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, FailoverDbClusterError&gt;&gt; FailoverDbClusterAsResult(FailoverDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4217,6 +5802,33 @@ catch (ApiException<FailoverGlobalClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.FailoverGlobalClusterAsResult(new FailoverGlobalClusterRequest
+{
+    Body = new ActionFailoverGlobalClusterRequest
+    {
+        GlobalClusterIdentifier = "some example string",
+        TargetDbClusterIdentifier = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4235,6 +5847,8 @@ catch (ApiException<FailoverGlobalClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[FailoverGlobalClusterError](src/AmazonDocumentdb/Errors/FailoverGlobalClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, FailoverGlobalClusterError&gt;&gt; FailoverGlobalClusterAsResult(FailoverGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4286,6 +5900,33 @@ catch (ApiException<GetPendingMaintenanceActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetPendingMaintenanceActionAsResult(new GetPendingMaintenanceActionRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPendingMaintenanceActionOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4304,6 +5945,8 @@ catch (ApiException<GetPendingMaintenanceActionError> ex)
 **OnSuccess**: <code>[GetPendingMaintenanceActionOutput](src/AmazonDocumentdb/Models/GetPendingMaintenanceActionOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[GetPendingMaintenanceActionError](src/AmazonDocumentdb/Errors/GetPendingMaintenanceActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPendingMaintenanceActionOutput, GetPendingMaintenanceActionError&gt;&gt; GetPendingMaintenanceActionAsResult(GetPendingMaintenanceActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4352,6 +5995,30 @@ catch (ApiException<ListClusterSnapshots2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListClusterSnapshots2AsResult(new ListClusterSnapshots2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListClusterSnapshotsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4370,6 +6037,8 @@ catch (ApiException<ListClusterSnapshots2Error> ex)
 **OnSuccess**: <code>[ListClusterSnapshotsOutput](src/AmazonDocumentdb/Models/ListClusterSnapshotsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ListClusterSnapshots2Error](src/AmazonDocumentdb/Errors/ListClusterSnapshots2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListClusterSnapshotsOutput, ListClusterSnapshots2Error&gt;&gt; ListClusterSnapshots2AsResult(ListClusterSnapshots2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4418,6 +6087,30 @@ catch (ApiException<ListClusters2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListClusters2AsResult(new ListClusters2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListClustersOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4436,6 +6129,8 @@ catch (ApiException<ListClusters2Error> ex)
 **OnSuccess**: <code>[ListClustersOutput](src/AmazonDocumentdb/Models/ListClustersOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ListClusters2Error](src/AmazonDocumentdb/Errors/ListClusters2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListClustersOutput, ListClusters2Error&gt;&gt; ListClusters2AsResult(ListClusters2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4484,6 +6179,30 @@ catch (ApiException<ListPendingMaintenanceActionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListPendingMaintenanceActionsAsResult(new ListPendingMaintenanceActionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPendingMaintenanceActionsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4502,6 +6221,8 @@ catch (ApiException<ListPendingMaintenanceActionsError> ex)
 **OnSuccess**: <code>[ListPendingMaintenanceActionsOutput](src/AmazonDocumentdb/Models/ListPendingMaintenanceActionsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ListPendingMaintenanceActionsError](src/AmazonDocumentdb/Errors/ListPendingMaintenanceActionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPendingMaintenanceActionsOutput, ListPendingMaintenanceActionsError&gt;&gt; ListPendingMaintenanceActionsAsResult(ListPendingMaintenanceActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4556,6 +6277,34 @@ catch (ApiException<ModifyDbClusterSnapshotAttributeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ModifyDbClusterSnapshotAttributeAsResult(
+    new ModifyDbClusterSnapshotAttributeRequest
+    {
+        Body = new ActionModifyDbClusterSnapshotAttributeRequest
+        {
+            DbClusterSnapshotIdentifier = "some example string",
+            AttributeName = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4574,6 +6323,8 @@ catch (ApiException<ModifyDbClusterSnapshotAttributeError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ModifyDbClusterSnapshotAttributeError](src/AmazonDocumentdb/Errors/ModifyDbClusterSnapshotAttributeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyDbClusterSnapshotAttributeError&gt;&gt; ModifyDbClusterSnapshotAttributeAsResult(ModifyDbClusterSnapshotAttributeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4624,6 +6375,29 @@ catch (ApiException<ModifyDbInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ModifyDbInstanceAsResult(new ModifyDbInstanceRequest
+{
+    Body = new ActionModifyDbInstanceRequest { DbInstanceIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4642,6 +6416,8 @@ catch (ApiException<ModifyDbInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ModifyDbInstanceError](src/AmazonDocumentdb/Errors/ModifyDbInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyDbInstanceError&gt;&gt; ModifyDbInstanceAsResult(ModifyDbInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4692,6 +6468,29 @@ catch (ApiException<RebootDbInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RebootDbInstanceAsResult(new RebootDbInstanceRequest
+{
+    Body = new ActionRebootDbInstanceRequest { DbInstanceIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4710,6 +6509,8 @@ catch (ApiException<RebootDbInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[RebootDbInstanceError](src/AmazonDocumentdb/Errors/RebootDbInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RebootDbInstanceError&gt;&gt; RebootDbInstanceAsResult(RebootDbInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4764,6 +6565,33 @@ catch (ApiException<RemoveFromGlobalClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RemoveFromGlobalClusterAsResult(new RemoveFromGlobalClusterRequest
+{
+    Body = new ActionRemoveFromGlobalClusterRequest
+    {
+        GlobalClusterIdentifier = "some example string",
+        DbClusterIdentifier = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4782,6 +6610,8 @@ catch (ApiException<RemoveFromGlobalClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[RemoveFromGlobalClusterError](src/AmazonDocumentdb/Errors/RemoveFromGlobalClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveFromGlobalClusterError&gt;&gt; RemoveFromGlobalClusterAsResult(RemoveFromGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4836,6 +6666,34 @@ catch (ApiException<RemoveSourceIdentifierFromSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RemoveSourceIdentifierFromSubscriptionAsResult(
+    new RemoveSourceIdentifierFromSubscriptionRequest
+    {
+        Body = new ActionRemoveSourceIdentifierFromSubscriptionRequest
+        {
+            SubscriptionName = "some example string",
+            SourceIdentifier = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4854,6 +6712,8 @@ catch (ApiException<RemoveSourceIdentifierFromSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[RemoveSourceIdentifierFromSubscriptionError](src/AmazonDocumentdb/Errors/RemoveSourceIdentifierFromSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveSourceIdentifierFromSubscriptionError&gt;&gt; RemoveSourceIdentifierFromSubscriptionAsResult(RemoveSourceIdentifierFromSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4905,6 +6765,33 @@ catch (ApiException<RestoreClusterFromSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RestoreClusterFromSnapshotAsResult(new RestoreClusterFromSnapshotRequest
+{
+    SnapshotArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RestoreClusterFromSnapshotOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4923,6 +6810,8 @@ catch (ApiException<RestoreClusterFromSnapshotError> ex)
 **OnSuccess**: <code>[RestoreClusterFromSnapshotOutput](src/AmazonDocumentdb/Models/RestoreClusterFromSnapshotOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[RestoreClusterFromSnapshotError](src/AmazonDocumentdb/Errors/RestoreClusterFromSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RestoreClusterFromSnapshotOutput, RestoreClusterFromSnapshotError&gt;&gt; RestoreClusterFromSnapshotAsResult(RestoreClusterFromSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4971,6 +6860,33 @@ catch (ApiException<StartClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartClusterAsResult(new StartClusterRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4989,6 +6905,8 @@ catch (ApiException<StartClusterError> ex)
 **OnSuccess**: <code>[StartClusterOutput](src/AmazonDocumentdb/Models/StartClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[StartClusterError](src/AmazonDocumentdb/Errors/StartClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartClusterOutput, StartClusterError&gt;&gt; StartClusterAsResult(StartClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5037,6 +6955,30 @@ catch (ApiException<StopClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StopClusterAsResult(new StopClusterRequest { ClusterArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5055,6 +6997,8 @@ catch (ApiException<StopClusterError> ex)
 **OnSuccess**: <code>[StopClusterOutput](src/AmazonDocumentdb/Models/StopClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[StopClusterError](src/AmazonDocumentdb/Errors/StopClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopClusterOutput, StopClusterError&gt;&gt; StopClusterAsResult(StopClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5109,6 +7053,33 @@ catch (ApiException<SwitchoverGlobalClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SwitchoverGlobalClusterAsResult(new SwitchoverGlobalClusterRequest
+{
+    Body = new ActionSwitchoverGlobalClusterRequest
+    {
+        GlobalClusterIdentifier = "some example string",
+        TargetDbClusterIdentifier = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5127,6 +7098,8 @@ catch (ApiException<SwitchoverGlobalClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[SwitchoverGlobalClusterError](src/AmazonDocumentdb/Errors/SwitchoverGlobalClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SwitchoverGlobalClusterError&gt;&gt; SwitchoverGlobalClusterAsResult(SwitchoverGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5181,6 +7154,29 @@ catch (ApiException<AddTagsToResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagApi.AddTagsToResourceAsResult(new AddTagsToResourceRequest
+{
+    Body = new ActionAddTagsToResourceRequest { ResourceName = "some example string", Tags = [new Tag()] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5199,6 +7195,8 @@ catch (ApiException<AddTagsToResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[AddTagsToResourceError](src/AmazonDocumentdb/Errors/AddTagsToResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddTagsToResourceError&gt;&gt; AddTagsToResourceAsResult(AddTagsToResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5249,6 +7247,29 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagApi.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    Body = new ActionListTagsForResourceRequest { ResourceName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5267,6 +7288,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonDocumentdb/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5319,6 +7342,34 @@ catch (ApiException<ListTagsForResourceAmazonDocumentDbWithMongoDbCompatibilityT
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagApi.ListTagsForResourceAmazonDocumentDbWithMongoDbCompatibilityTagApiAsResult(
+    new ListTagsForResourceAmazonDocumentDbWithMongoDbCompatibilityTagApiRequest
+    {
+        ResourceArn = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5337,6 +7388,8 @@ catch (ApiException<ListTagsForResourceAmazonDocumentDbWithMongoDbCompatibilityT
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonDocumentdb/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceAmazonDocumentDbWithMongoDbCompatibilityTagApiError](src/AmazonDocumentdb/Errors/ListTagsForResourceAmazonDocumentDbWithMongoDbCompatibilityTagApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceAmazonDocumentDbWithMongoDbCompatibilityTagApiError&gt;&gt; ListTagsForResourceAmazonDocumentDbWithMongoDbCompatibilityTagApiAsResult(ListTagsForResourceAmazonDocumentDbWithMongoDbCompatibilityTagApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5391,6 +7444,33 @@ catch (ApiException<RemoveTagsFromResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagApi.RemoveTagsFromResourceAsResult(new RemoveTagsFromResourceRequest
+{
+    Body = new ActionRemoveTagsFromResourceRequest
+    {
+        ResourceName = "some example string",
+        TagKeys = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5409,6 +7489,8 @@ catch (ApiException<RemoveTagsFromResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[RemoveTagsFromResourceError](src/AmazonDocumentdb/Errors/RemoveTagsFromResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveTagsFromResourceError&gt;&gt; RemoveTagsFromResourceAsResult(RemoveTagsFromResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5457,6 +7539,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagApi.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5475,6 +7581,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonDocumentdb/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5527,6 +7635,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagApi.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5545,6 +7681,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonDocumentdb/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonDocumentdb/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

@@ -8,11 +8,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionDescribeOrderableDbInstanceOptionsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeOrderableDBInstanceOptions";
+    public string Action { get; private init; } = "DescribeOrderableDBInstanceOptions";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The name of the engine to retrieve instance options for.

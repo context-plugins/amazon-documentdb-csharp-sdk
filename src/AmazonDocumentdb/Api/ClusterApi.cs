@@ -54,6 +54,32 @@ public sealed class ClusterApi
             cancellationToken);
 
     /// <summary>
+    /// Create Cluster
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateClusterOutput"/> of <see cref="CreateClusterError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new Amazon DocumentDB elastic cluster and returns its cluster structure.
+    /// </remarks>
+    public Task<ApiResult<CreateClusterOutput, CreateClusterError>> CreateClusterAsResult(CreateClusterRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonDocumentDbWithMongoDbCompatibilityClusterApi("/cluster"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateClusterOutput>(),
+            CreateClusterError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Cluster
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class ClusterApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAmazonDocumentDbWithMongoDbCompatibilityClusterApi("/cluster/{clusterArn}"),
+            [new TemplateParam("clusterArn", request.ClusterArn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteClusterOutput>(),
+            DeleteClusterError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Cluster
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteClusterOutput"/> of <see cref="DeleteClusterError"/> instance.</returns>
+    /// <remarks>
+    /// Delete an elastic cluster.
+    /// </remarks>
+    public Task<ApiResult<DeleteClusterOutput, DeleteClusterError>> DeleteClusterAsResult(DeleteClusterRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAmazonDocumentDbWithMongoDbCompatibilityClusterApi("/cluster/{clusterArn}"),
             [new TemplateParam("clusterArn", request.ClusterArn)],
             [],
@@ -108,6 +160,32 @@ public sealed class ClusterApi
             cancellationToken);
 
     /// <summary>
+    /// Get Cluster
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetClusterOutput"/> of <see cref="GetClusterError"/> instance.</returns>
+    /// <remarks>
+    /// Returns information about a specific elastic cluster.
+    /// </remarks>
+    public Task<ApiResult<GetClusterOutput, GetClusterError>> GetClusterAsResult(GetClusterRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonDocumentDbWithMongoDbCompatibilityClusterApi("/cluster/{clusterArn}"),
+            [new TemplateParam("clusterArn", request.ClusterArn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetClusterOutput>(),
+            GetClusterError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Clusters
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -135,6 +213,32 @@ public sealed class ClusterApi
             cancellationToken);
 
     /// <summary>
+    /// List Clusters
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListClustersOutput"/> of <see cref="ListClustersError"/> instance.</returns>
+    /// <remarks>
+    /// Returns information about provisioned Amazon DocumentDB elastic clusters.
+    /// </remarks>
+    public Task<ApiResult<ListClustersOutput, ListClustersError>> ListClustersAsResult(ListClustersRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonDocumentDbWithMongoDbCompatibilityClusterApi("/clusters"),
+            [],
+            [new Param("nextToken", request.NextToken), new Param("maxResults", request.MaxResults)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListClustersOutput>(),
+            ListClustersError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Cluster
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -149,6 +253,32 @@ public sealed class ClusterApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAmazonDocumentDbWithMongoDbCompatibilityClusterApi("/cluster/{clusterArn}"),
+            [new TemplateParam("clusterArn", request.ClusterArn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateClusterOutput>(),
+            UpdateClusterError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Cluster
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateClusterOutput"/> of <see cref="UpdateClusterError"/> instance.</returns>
+    /// <remarks>
+    /// Modifies an elastic cluster. This includes updating admin-username/password, upgrading the API version, and setting up a backup window and maintenance window
+    /// </remarks>
+    public Task<ApiResult<UpdateClusterOutput, UpdateClusterError>> UpdateClusterAsResult(UpdateClusterRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAmazonDocumentDbWithMongoDbCompatibilityClusterApi("/cluster/{clusterArn}"),
             [new TemplateParam("clusterArn", request.ClusterArn)],
             [],

@@ -8,11 +8,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionRestoreDbClusterToPointInTimeRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "RestoreDBClusterToPointInTime";
+    public string Action { get; private init; } = "RestoreDBClusterToPointInTime";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The name of the new cluster to be created. Constraints: Must contain from 1 to 63 letters, numbers, or hyphens. The first character must be a letter. Cannot end with a hyphen or contain two consecutive hyphens.

@@ -8,11 +8,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionDescribeEventSubscriptionsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeEventSubscriptions";
+    public string Action { get; private init; } = "DescribeEventSubscriptions";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The name of the Amazon DocumentDB event notification subscription that you want to describe.

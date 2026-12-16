@@ -6,11 +6,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionModifyDbInstanceRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ModifyDBInstance";
+    public string Action { get; private init; } = "ModifyDBInstance";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The instance identifier. This value is stored as a lowercase string. Constraints: Must match the identifier of an existing DBInstance.

@@ -6,11 +6,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionRemoveFromGlobalClusterRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "RemoveFromGlobalCluster";
+    public string Action { get; private init; } = "RemoveFromGlobalCluster";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The cluster identifier to detach from the Amazon DocumentDB global cluster.

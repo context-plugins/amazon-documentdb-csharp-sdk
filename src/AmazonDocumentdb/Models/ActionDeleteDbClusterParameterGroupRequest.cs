@@ -6,11 +6,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionDeleteDbClusterParameterGroupRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DeleteDBClusterParameterGroup";
+    public string Action { get; private init; } = "DeleteDBClusterParameterGroup";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The name of the cluster parameter group. Constraints: Must be the name of an existing cluster parameter group. You can't delete a default cluster parameter group. Cannot be associated with any clusters.

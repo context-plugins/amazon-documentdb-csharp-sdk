@@ -6,11 +6,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionApplyPendingMaintenanceActionRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ApplyPendingMaintenanceAction";
+    public string Action { get; private init; } = "ApplyPendingMaintenanceAction";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The Amazon Resource Name (ARN) of the resource that the pending maintenance action applies to.

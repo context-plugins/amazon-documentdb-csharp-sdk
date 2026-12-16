@@ -6,11 +6,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionDeleteDbInstanceRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DeleteDBInstance";
+    public string Action { get; private init; } = "DeleteDBInstance";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The instance identifier for the instance to be deleted. This parameter isn't case sensitive. Constraints: Must match the name of an existing instance.

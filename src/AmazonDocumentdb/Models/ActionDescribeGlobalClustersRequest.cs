@@ -8,11 +8,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionDescribeGlobalClustersRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeGlobalClusters";
+    public string Action { get; private init; } = "DescribeGlobalClusters";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The user-supplied cluster identifier. If this parameter is specified, information from only the specific cluster is returned. This parameter isn't case-sensitive.

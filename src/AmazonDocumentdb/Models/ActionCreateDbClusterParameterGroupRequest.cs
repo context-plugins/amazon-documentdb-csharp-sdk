@@ -8,11 +8,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionCreateDbClusterParameterGroupRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "CreateDBClusterParameterGroup";
+    public string Action { get; private init; } = "CreateDBClusterParameterGroup";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The name of the cluster parameter group. Constraints: Must not match the name of an existing DBClusterParameterGroup. This value is stored as a lowercase string.

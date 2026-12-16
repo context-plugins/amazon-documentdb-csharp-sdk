@@ -6,11 +6,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionStopDbClusterRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "StopDBCluster";
+    public string Action { get; private init; } = "StopDBCluster";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The identifier of the cluster to stop. Example: docdb-2019-05-28-15-24-52

@@ -54,6 +54,32 @@ public sealed class ClusterSnapshotApi
             cancellationToken);
 
     /// <summary>
+    /// Create Cluster Snapshot
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateClusterSnapshotOutput"/> of <see cref="CreateClusterSnapshotError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a snapshot of an elastic cluster.
+    /// </remarks>
+    public Task<ApiResult<CreateClusterSnapshotOutput, CreateClusterSnapshotError>> CreateClusterSnapshotAsResult(CreateClusterSnapshotRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonDocumentDbWithMongoDbCompatibilityClusterApi("/cluster-snapshot"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateClusterSnapshotOutput>(),
+            CreateClusterSnapshotError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Cluster Snapshot
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class ClusterSnapshotApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAmazonDocumentDbWithMongoDbCompatibilityClusterApi("/cluster-snapshot/{snapshotArn}"),
+            [new TemplateParam("snapshotArn", request.SnapshotArn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteClusterSnapshotOutput>(),
+            DeleteClusterSnapshotError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Cluster Snapshot
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteClusterSnapshotOutput"/> of <see cref="DeleteClusterSnapshotError"/> instance.</returns>
+    /// <remarks>
+    /// Delete an elastic cluster snapshot.
+    /// </remarks>
+    public Task<ApiResult<DeleteClusterSnapshotOutput, DeleteClusterSnapshotError>> DeleteClusterSnapshotAsResult(DeleteClusterSnapshotRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAmazonDocumentDbWithMongoDbCompatibilityClusterApi("/cluster-snapshot/{snapshotArn}"),
             [new TemplateParam("snapshotArn", request.SnapshotArn)],
             [],
@@ -108,6 +160,32 @@ public sealed class ClusterSnapshotApi
             cancellationToken);
 
     /// <summary>
+    /// Get Cluster Snapshot
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetClusterSnapshotOutput"/> of <see cref="GetClusterSnapshotError"/> instance.</returns>
+    /// <remarks>
+    /// Returns information about a specific elastic cluster snapshot
+    /// </remarks>
+    public Task<ApiResult<GetClusterSnapshotOutput, GetClusterSnapshotError>> GetClusterSnapshotAsResult(GetClusterSnapshotRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonDocumentDbWithMongoDbCompatibilityClusterApi("/cluster-snapshot/{snapshotArn}"),
+            [new TemplateParam("snapshotArn", request.SnapshotArn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetClusterSnapshotOutput>(),
+            GetClusterSnapshotError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Cluster Snapshots
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -122,6 +200,37 @@ public sealed class ClusterSnapshotApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAmazonDocumentDbWithMongoDbCompatibilityClusterApi("/cluster-snapshots"),
+            [],
+            [
+                new Param("clusterArn", request.ClusterArn),
+                new Param("nextToken", request.NextToken),
+                new Param("maxResults", request.MaxResults),
+                new Param("snapshotType", request.SnapshotType),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListClusterSnapshotsOutput>(),
+            ListClusterSnapshotsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Cluster Snapshots
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListClusterSnapshotsOutput"/> of <see cref="ListClusterSnapshotsError"/> instance.</returns>
+    /// <remarks>
+    /// Returns information about snapshots for a specified elastic cluster.
+    /// </remarks>
+    public Task<ApiResult<ListClusterSnapshotsOutput, ListClusterSnapshotsError>> ListClusterSnapshotsAsResult(ListClusterSnapshotsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAmazonDocumentDbWithMongoDbCompatibilityClusterApi("/cluster-snapshots"),
             [],
             [

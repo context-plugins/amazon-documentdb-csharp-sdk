@@ -53,6 +53,32 @@ public sealed class DbSubnetGroupApi
             cancellationToken);
 
     /// <summary>
+    /// Create DBSubnet Group
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="CreateDbSubnetGroupError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new subnet group. subnet groups must contain at least one subnet in at least two Availability Zones in the Amazon Web Services Region.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, CreateDbSubnetGroupError>> CreateDbSubnetGroupAsResult(CreateDbSubnetGroupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/?Action=CreateDBSubnetGroup"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            CreateDbSubnetGroupError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete DBSubnet Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,32 @@ public sealed class DbSubnetGroupApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/?Action=DeleteDBSubnetGroup"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            DeleteDbSubnetGroupError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete DBSubnet Group
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteDbSubnetGroupError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a subnet group. The specified database subnet group must not be associated with any DB instances.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteDbSubnetGroupError>> DeleteDbSubnetGroupAsResult(DeleteDbSubnetGroupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/?Action=DeleteDBSubnetGroup"),
             [],
             [],
@@ -107,6 +159,32 @@ public sealed class DbSubnetGroupApi
             cancellationToken);
 
     /// <summary>
+    /// Describe DBSubnet Groups
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DescribeDbSubnetGroupsError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a list of DBSubnetGroup descriptions. If a DBSubnetGroupName is specified, the list will contain only the descriptions of the specified DBSubnetGroup.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DescribeDbSubnetGroupsError>> DescribeDbSubnetGroupsAsResult(DescribeDbSubnetGroupsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/?Action=DescribeDBSubnetGroups"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            DescribeDbSubnetGroupsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Modify DBSubnet Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -121,6 +199,32 @@ public sealed class DbSubnetGroupApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/?Action=ModifyDBSubnetGroup"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            ModifyDbSubnetGroupError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Modify DBSubnet Group
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="ModifyDbSubnetGroupError"/> instance.</returns>
+    /// <remarks>
+    /// Modifies an existing subnet group. subnet groups must contain at least one subnet in at least two Availability Zones in the Amazon Web Services Region.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, ModifyDbSubnetGroupError>> ModifyDbSubnetGroupAsResult(ModifyDbSubnetGroupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/?Action=ModifyDBSubnetGroup"),
             [],
             [],

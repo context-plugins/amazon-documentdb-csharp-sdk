@@ -12,6 +12,7 @@ Accessor: `client.ClusterSnapshotApi` · Source: `src/AmazonDocumentdb/Api/Clust
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateClusterSnapshot(CreateClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateClusterSnapshotOutput`
+- **Result**: `Task<ApiResult<CreateClusterSnapshotOutput, CreateClusterSnapshotError>> CreateClusterSnapshotAsResult(CreateClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateClusterSnapshotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,6 +37,7 @@ Accessor: `client.ClusterSnapshotApi` · Source: `src/AmazonDocumentdb/Api/Clust
 - **Signature**: `DeleteClusterSnapshot(DeleteClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SnapshotArn`
 - **Returns**: `DeleteClusterSnapshotOutput`
+- **Result**: `Task<ApiResult<DeleteClusterSnapshotOutput, DeleteClusterSnapshotError>> DeleteClusterSnapshotAsResult(DeleteClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteClusterSnapshotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -58,6 +60,7 @@ Accessor: `client.ClusterSnapshotApi` · Source: `src/AmazonDocumentdb/Api/Clust
 - **Signature**: `GetClusterSnapshot(GetClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SnapshotArn`
 - **Returns**: `GetClusterSnapshotOutput`
+- **Result**: `Task<ApiResult<GetClusterSnapshotOutput, GetClusterSnapshotError>> GetClusterSnapshotAsResult(GetClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetClusterSnapshotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +82,7 @@ Accessor: `client.ClusterSnapshotApi` · Source: `src/AmazonDocumentdb/Api/Clust
 - **Signature**: `ListClusterSnapshots(ListClusterSnapshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `clusterArn` ← `ClusterArn`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `snapshotType` ← `SnapshotType`
 - **Returns**: `ListClusterSnapshotsOutput`
+- **Result**: `Task<ApiResult<ListClusterSnapshotsOutput, ListClusterSnapshotsError>> ListClusterSnapshotsAsResult(ListClusterSnapshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListClusterSnapshotsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

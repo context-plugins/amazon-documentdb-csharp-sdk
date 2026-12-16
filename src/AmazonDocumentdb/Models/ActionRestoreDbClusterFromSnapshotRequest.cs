@@ -8,11 +8,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionRestoreDbClusterFromSnapshotRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "RestoreDBClusterFromSnapshot";
+    public string Action { get; private init; } = "RestoreDBClusterFromSnapshot";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// Provides the list of Amazon EC2 Availability Zones that instances in the restored DB cluster can be created in.

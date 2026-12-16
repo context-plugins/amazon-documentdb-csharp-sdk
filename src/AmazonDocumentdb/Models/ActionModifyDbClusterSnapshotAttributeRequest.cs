@@ -8,11 +8,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionModifyDbClusterSnapshotAttributeRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ModifyDBClusterSnapshotAttribute";
+    public string Action { get; private init; } = "ModifyDBClusterSnapshotAttribute";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The identifier for the cluster snapshot to modify the attributes for.

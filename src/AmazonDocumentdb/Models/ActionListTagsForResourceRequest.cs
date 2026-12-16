@@ -8,11 +8,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionListTagsForResourceRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ListTagsForResource";
+    public string Action { get; private init; } = "ListTagsForResource";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The Amazon DocumentDB resource with tags to be listed. This value is an Amazon Resource Name (ARN).

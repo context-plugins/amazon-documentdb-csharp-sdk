@@ -6,11 +6,13 @@ namespace AmazonDocumentdb.Models;
 
 public record ActionCreateGlobalClusterRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "CreateGlobalCluster";
+    public string Action { get; private init; } = "CreateGlobalCluster";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The cluster identifier of the new global cluster.
